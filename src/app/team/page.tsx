@@ -7,7 +7,7 @@ import Image from "next/image";
 const team = [
     {
         name: "Nolann Janvier",
-        role: "Salesman, Frontend Developer",
+        role: "Management Associate",
         linkedin: "https://www.linkedin.com/in/nolannjanvier/",
         phone: "+33 7 63 77 31 56",
         waLink: "https://wa.me/33763773156",
