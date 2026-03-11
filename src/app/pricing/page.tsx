@@ -5,13 +5,44 @@ import { motion } from "framer-motion";
 import { Check, ArrowRight } from "lucide-react";
 import { MagneticButton } from "@/components/magnetic-button";
 
-const features = [
-    "Custom Premium Web Design",
-    "Tailwind CSS & Next.js Architecture",
-    "Fluid Framer Motion Animations",
-    "High Conversion Rate Optimization (CRO)",
-    "SEO Best Practices",
-    "Dedicated Project Support",
+const plans = [
+    {
+        name: "Web Design",
+        description:
+            "Custom premium website with modern architecture and cloud hosting included.",
+        oneTime: "249.99",
+        monthly: "49.99",
+        features: [
+            "Custom Premium Web Design",
+            "Tailwind CSS & Next.js Architecture",
+            "Fluid Framer Motion Animations",
+            "Cloud Infrastructure & Hosting",
+            "Dedicated Project Support",
+            "Ongoing Maintenance",
+        ],
+        cta: "Get Started",
+        href: "https://buy.stripe.com/28E00ieJ0cwod9qan6dby00",
+    },
+    {
+        name: "Web Design + Marketing",
+        description:
+            "Everything in Web Design, plus full marketing suite to drive leads and growth.",
+        oneTime: "249.99",
+        monthly: "97",
+        features: [
+            "Custom Premium Web Design",
+            "Tailwind CSS & Next.js Architecture",
+            "Fluid Framer Motion Animations",
+            "SEO Optimization",
+            "Google Business Profile Optimization",
+            "Google Ads Management",
+            "Lead Generation Strategy",
+            "Dedicated Project Support",
+        ],
+        cta: "Get Started",
+        href: "https://buy.stripe.com/7sY3cu7gydAsfhy3YIdby01",
+        highlighted: true,
+    },
 ];
 
 export default function PricingPage() {
@@ -30,46 +61,101 @@ export default function PricingPage() {
                     Premium Solutions. <br /> Tailored for Scale.
                 </h1>
                 <p className="text-lg md:text-xl text-[#626275] font-sans">
-                    At Laquira, we build highly specialized digital experiences. Because every company is different, our pricing is customized to your exact needs.
+                    At Laquira, we build highly specialized digital experiences. Choose the plan that fits your ambition.
                 </p>
             </motion.div>
 
-            <motion.div
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-lg z-10"
-            >
-                <div className="glass-card rounded-[32px] p-8 md:p-12 relative overflow-hidden group hover:border-[#BBC5DD] transition-colors duration-300">
-                    <div className="relative z-10 flex flex-col items-start w-full">
-                        <h2 className="text-2xl font-serif font-medium mb-2">Agency Engagement</h2>
-                        <p className="text-base text-[#626275] mb-8 pb-8 border-b border-[#E4E4E7] w-full">
-                            Full-service web design, frontend & backend architecture, and AI integrations.
-                        </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl z-10">
+                {plans.map((plan, index) => (
+                    <motion.div
+                        key={plan.name}
+                        initial={{ y: 30, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{
+                            duration: 0.8,
+                            delay: 0.1 + index * 0.1,
+                            ease: [0.16, 1, 0.3, 1],
+                        }}
+                    >
+                        <div
+                            className={`glass-card rounded-[32px] p-8 md:p-10 relative overflow-hidden group hover:border-[#BBC5DD] transition-colors duration-300 h-full flex flex-col ${
+                                plan.highlighted
+                                    ? "ring-2 ring-[#1E82E0]/30"
+                                    : ""
+                            }`}
+                        >
+                            {plan.highlighted && (
+                                <div className="absolute top-6 right-6">
+                                    <span className="text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-[#1E82E0] to-[#1C38EA] px-3 py-1 rounded-full">
+                                        Popular
+                                    </span>
+                                </div>
+                            )}
 
-                        <ul className="flex flex-col gap-5 mb-10 w-full">
-                            {features.map((feature, idx) => (
-                                <li key={idx} className="flex items-start gap-4 w-full">
-                                    <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#1E82E0]/10 flex items-center justify-center text-[#1E82E0] mt-0.5">
-                                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                            <div className="relative z-10 flex flex-col items-start w-full flex-1">
+                                <h2 className="text-2xl font-serif font-medium mb-2">
+                                    {plan.name}
+                                </h2>
+                                <p className="text-base text-[#626275] mb-6 pb-6 border-b border-[#E4E4E7] w-full">
+                                    {plan.description}
+                                </p>
+
+                                <div className="mb-8 w-full">
+                                    <div className="flex items-baseline gap-1">
+                                        <span className="text-4xl font-serif font-medium text-[#111]">
+                                            €{plan.oneTime}
+                                        </span>
+                                        <span className="text-base text-[#626275]">
+                                            one-time
+                                        </span>
                                     </div>
-                                    <span className="text-base text-[#2E3038]">{feature}</span>
-                                </li>
-                            ))}
-                        </ul>
+                                    <div className="flex items-baseline gap-1 mt-1">
+                                        <span className="text-lg font-medium text-[#111]">
+                                            + €{plan.monthly}
+                                        </span>
+                                        <span className="text-sm text-[#626275]">
+                                            / month
+                                        </span>
+                                    </div>
+                                </div>
 
-                        <MagneticButton strength={0.3} className="w-full mt-2">
-                            <Link
-                                href="/contact"
-                                className="btn-gradient w-full flex justify-center items-center gap-2 rounded-full px-6 py-4 text-base font-semibold shadow-md transition-shadow hover:shadow-[0px_6px_20px_rgba(30,130,224,0.4)]"
-                            >
-                                <span>Get a Custom quote</span>
-                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                            </Link>
-                        </MagneticButton>
-                    </div>
-                </div>
-            </motion.div>
+                                <ul className="flex flex-col gap-4 mb-10 w-full flex-1">
+                                    {plan.features.map((feature, idx) => (
+                                        <li
+                                            key={idx}
+                                            className="flex items-start gap-4 w-full"
+                                        >
+                                            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#1E82E0]/10 flex items-center justify-center text-[#1E82E0] mt-0.5">
+                                                <Check
+                                                    className="w-3.5 h-3.5"
+                                                    strokeWidth={3}
+                                                />
+                                            </div>
+                                            <span className="text-base text-[#2E3038]">
+                                                {feature}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <MagneticButton
+                                    strength={0.3}
+                                    className="w-full mt-auto"
+                                >
+                                    <Link
+                                        href={plan.href}
+                                        target="_blank"
+                                        className="btn-gradient w-full flex justify-center items-center gap-2 rounded-full px-6 py-4 text-base font-semibold shadow-md transition-shadow hover:shadow-[0px_6px_20px_rgba(30,130,224,0.4)]"
+                                    >
+                                        <span>{plan.cta}</span>
+                                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                    </Link>
+                                </MagneticButton>
+                            </div>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
         </div>
     );
 }
