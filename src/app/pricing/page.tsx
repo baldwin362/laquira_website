@@ -27,7 +27,7 @@ const plans = [
         name: "Web Design + Marketing",
         description:
             "Everything in Web Design, plus full marketing suite to drive leads and growth.",
-        oneTime: "249.99",
+        oneTime: "219.99",
         monthly: "97",
         features: [
             "Custom Premium Web Design",
