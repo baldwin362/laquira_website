@@ -7,11 +7,11 @@ import { MagneticButton } from "@/components/magnetic-button";
 
 const plans = [
     {
-        name: "Web Design",
+        name: "Web Development",
         description:
             "Custom premium website with modern architecture and cloud hosting included.",
-        oneTime: "249.99",
-        monthly: "49.99",
+        oneTime: "129.99",
+        monthly: "39.99",
         features: [
             "Custom Premium Web Design",
             "Tailwind CSS & Next.js Architecture",
@@ -21,26 +21,26 @@ const plans = [
             "Ongoing Maintenance",
         ],
         cta: "Get Started",
-        href: "https://buy.stripe.com/28E00ieJ0cwod9qan6dby00",
+        href: "https://buy.stripe.com/fZu9ASasK53W1qI3YIdby03",
     },
     {
-        name: "Web Design + Marketing",
+        name: "Web Development + AI Scheduling",
         description:
-            "Everything in Web Design, plus full marketing suite to drive leads and growth.",
-        oneTime: "219.99",
-        monthly: "97",
+            "Everything in Web Development, plus full marketing suite to drive leads and growth.",
+        oneTime: "199.99",
+        monthly: "39.99",
         features: [
             "Custom Premium Web Design",
             "Tailwind CSS & Next.js Architecture",
             "Fluid Framer Motion Animations",
             "SEO Optimization",
             "Google Business Profile Optimization",
-            "Google Ads Management",
+            "Custom AI Integrations",
             "Lead Generation Strategy",
             "Dedicated Project Support",
         ],
         cta: "Get Started",
-        href: "https://buy.stripe.com/7sY3cu7gydAsfhy3YIdby01",
+        href: "https://buy.stripe.com/cNi8wO0Sabskfhy2UEdby04",
         highlighted: true,
     },
 ];
@@ -103,7 +103,7 @@ export default function PricingPage() {
                                 <div className="mb-8 w-full">
                                     <div className="flex items-baseline gap-1">
                                         <span className="text-4xl font-serif font-medium text-[#111]">
-                                            €{plan.oneTime}
+                                            ${plan.oneTime}
                                         </span>
                                         <span className="text-base text-[#626275]">
                                             one-time
@@ -111,7 +111,7 @@ export default function PricingPage() {
                                     </div>
                                     <div className="flex items-baseline gap-1 mt-1">
                                         <span className="text-lg font-medium text-[#111]">
-                                            + €{plan.monthly}
+                                            + ${plan.monthly}
                                         </span>
                                         <span className="text-sm text-[#626275]">
                                             / month
