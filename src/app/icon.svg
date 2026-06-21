@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="laquira" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E82E0" />
+      <stop offset="1" stop-color="#1C38EA" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#laquira)" />
+  <rect x="20" y="20" width="24" height="24" rx="5" fill="#FFFFFF" />
+</svg>
