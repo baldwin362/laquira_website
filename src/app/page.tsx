@@ -2,25 +2,92 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Star } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  GitBranch,
+  Wand2,
+  Video,
+  PackageCheck,
+  Layout,
+  Gauge,
+  Clapperboard,
+  Cloud,
+  Globe,
+} from "lucide-react";
 import { MagneticButton } from "@/components/magnetic-button";
-import { CompareSlider } from "@/components/compare-slider";
+import { ProcessTimeline } from "@/components/process-timeline";
 
-const testimonials = [
+const processSteps = [
   {
-    name: "Sarah Jenkins",
-    role: "CEO at TechFlow",
-    content: "Laquira completely transformed our online presence. Our lead conversion doubled within the first month.",
+    icon: Compass,
+    title: "Pick your direction",
+    description:
+      "Tell us what you need: a brand-new website built from scratch, or a complete modernization of the one you already have. Either way, we take it from here.",
   },
   {
-    name: "Marcus Aurelius",
-    role: "Founder of Stoic Designs",
-    content: "Professional, fast, and delivered exactly what was promised. A top-tier web & marketing agency.",
+    icon: GitBranch,
+    tag: "Modernizing",
+    title: "We clone your repository",
+    description:
+      "Share your GitHub or GitLab repository and we pull it in, study your codebase, and map out exactly what needs to change.",
   },
   {
-    name: "Elena Rodriguez",
-    role: "Marketing Director",
-    content: "Their attention to detail and modern design aesthetic put us miles ahead of our competitors.",
+    icon: Wand2,
+    tag: "Modernizing",
+    title: "We modernize everything",
+    description:
+      "Design, performance, motion, and architecture — we rebuild your site into something fast, fluid, and genuinely modern.",
+  },
+  {
+    icon: Video,
+    title: "We hop on a call",
+    description:
+      "We present the results to you live, walk you through every improvement, and gather your feedback to fine-tune the details.",
+  },
+  {
+    icon: PackageCheck,
+    title: "You get the source code",
+    description:
+      "Happy with the result? The full, clean source code is yours — ready to deploy, own, and grow.",
+  },
+];
+
+const capabilities = [
+  {
+    icon: Layout,
+    title: "Full UX experience",
+    description:
+      "Thoughtful, end-to-end user journeys designed to convert visitors into customers.",
+    span: "md:col-span-3",
+  },
+  {
+    icon: Gauge,
+    title: "Performance optimization",
+    description:
+      "Blazing-fast load times and buttery interactions, scoring high on every metric that matters.",
+    span: "md:col-span-3",
+  },
+  {
+    icon: Clapperboard,
+    title: "Motion graphics",
+    description:
+      "Refined animations and micro-interactions that make your brand feel alive.",
+    span: "md:col-span-2",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud deployment",
+    description:
+      "Reliable, scalable hosting set up and shipped for you — no DevOps headaches.",
+    span: "md:col-span-2",
+  },
+  {
+    icon: Globe,
+    title: "Domains & DNS",
+    description:
+      "Domain names and DNS records handled end to end, so everything just works.",
+    span: "md:col-span-2",
   },
 ];
 
@@ -32,16 +99,6 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 lg:px-12 flex flex-col items-center justify-center text-center max-w-5xl mx-auto z-10">
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full glass-panel text-[#1E82E0] text-[13px] font-semibold tracking-wide uppercase"
-        >
-          <div className="w-2 h-2 rounded-full bg-[#1E82E0]" />
-          Transforming digital experiences
-        </motion.div>
 
         <motion.div
           initial="hidden"
@@ -123,11 +180,9 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* How it works Section using the custom CompareSlider */}
-      <section className="px-6 lg:px-12 py-24 max-w-6xl mx-auto w-full z-10 relative">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[300px] bg-[#1E82E0]/10 blur-[120px] rounded-full pointer-events-none mix-blend-multiply" />
-
-        <div className="flex flex-col items-center text-center mb-16 relative z-10">
+      {/* How it works — LinkedIn-style vertical timeline */}
+      <section className="px-6 lg:px-12 py-24 max-w-5xl mx-auto w-full z-10 relative">
+        <div className="flex flex-col items-center text-center mb-20 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -146,73 +201,74 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight mb-6 max-w-3xl leading-[1.1]"
           >
-            Contact us, we modernize your website to help you crush your competitors.
+            A simple path from where you are, to where you want to be.
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-lg text-[#626275] max-w-2xl font-sans leading-relaxed"
+          >
+            Whether you want a brand-new website built from scratch or a tired one brought
+            back to life, the journey is transparent end to end.
+          </motion.p>
+        </div>
+
+        {/* Timeline */}
+        <ProcessTimeline steps={processSteps} />
+      </section>
+
+      {/* What we take care of */}
+      <section className="px-6 lg:px-12 py-24 max-w-6xl mx-auto w-full z-10 relative">
+        <div className="flex flex-col items-center text-center mb-16 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full glass-panel text-[#1E82E0] text-[13px] font-semibold tracking-wide uppercase"
+          >
+            <div className="w-2 h-2 rounded-full bg-[#1E82E0]" />
+            What we take care of
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-3xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight mb-6 max-w-3xl leading-[1.1]"
+          >
+            Everything, handled. So you don&apos;t have to.
           </motion.h2>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 40 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full"
-        >
-          {/* Beautiful window container */}
-          <div className="glass-card rounded-[2rem] p-2 md:p-4 shadow-[0_20px_40px_rgba(0,0,0,0.08)] border border-white/40">
-            {/* Fake browser bar */}
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-black/5 mb-2">
-              <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-              <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-              <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-              <div className="ml-4 flex-1 flex justify-center">
-                <div className="text-[10px] md:text-xs font-medium text-black/50 bg-black/5 px-4 py-1.5 rounded-full w-full max-w-[200px] text-center">
-                  client-website.com
-                </div>
-              </div>
-            </div>
-
-            <CompareSlider
-              beforeImage="/bad_website________.png"
-              afterImage="/good_website_________.webp"
-            />
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Mock Testimonials Section */}
-      <section className="px-6 lg:px-12 py-24 max-w-6xl mx-auto w-full z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-serif font-medium tracking-tight mb-4">Trusted by industry leaders</h2>
-          <p className="text-[#626275] text-lg font-sans">See what our clients have to say about working with Laquira.</p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, idx) => (
+        {/* Bento grid */}
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-5 auto-rows-[minmax(180px,auto)] relative z-10">
+          {capabilities.map((cap, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-card rounded-2xl p-8 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-shadow duration-300"
+              transition={{ duration: 0.6, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+              className={`group relative overflow-hidden glass-card rounded-3xl p-7 md:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(30,130,224,0.14)] ${cap.span}`}
             >
-              <div className="flex items-center gap-1 text-[#1E82E0] mb-6">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
-                ))}
+              {/* Soft glow that appears on hover */}
+              <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-[#1E82E0]/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+              <div className="relative z-10 w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#1E82E0] to-[#1C38EA] text-white shadow-[0_6px_18px_rgba(30,130,224,0.35)]">
+                <cap.icon className="w-6 h-6" strokeWidth={1.7} />
               </div>
-              <p className="text-base text-[#2E3038] mb-8 leading-relaxed font-sans">
-                "{testimonial.content}"
-              </p>
-              <div>
-                <div className="font-semibold text-[#111] text-sm">{testimonial.name}</div>
-                <div className="text-xs text-[#626275] font-sans mt-0.5">{testimonial.role}</div>
+
+              <div className="relative z-10 mt-6">
+                <h3 className="text-xl md:text-2xl font-serif font-medium tracking-tight mb-2 text-[#111]">
+                  {cap.title}
+                </h3>
+                <p className="text-[#626275] font-sans leading-relaxed text-[15px]">
+                  {cap.description}
+                </p>
               </div>
             </motion.div>
           ))}

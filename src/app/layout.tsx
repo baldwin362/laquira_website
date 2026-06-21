@@ -29,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
+        suppressHydrationWarning
         className={`${geist.variable} ${ebGaramond.variable} font-sans antialiased flex flex-col min-h-screen relative`}
       >
         <div className="fixed top-[-200px] left-1/2 -translate-x-1/2 z-[-10] w-full max-w-[100vw] flex justify-center opacity-80 pointer-events-none mix-blend-multiply">
