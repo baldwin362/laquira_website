@@ -4,72 +4,218 @@
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
 
-  --color-background: #FAFAFA;
-  --color-foreground: #2E3038;
-
-  --color-card: #FFFFFF;
-  --color-card-foreground: #2E3038;
-
-  --color-primary: #1E82E0;
-  --color-primary-foreground: #FFFFFF;
-
-  --color-secondary: #DDE2EE;
-  --color-secondary-foreground: #2E3038;
-
-  --color-border: #E4E4E7;
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  /* Brand tokens — see DESIGN.md. These are the only colours in the system. */
+  --color-brand-mass: #33636B;
+  --color-brand-deep: #0B3D45;
+  --color-surface: #F4F6F5;
+  --color-surface-raised: #FFFFFF;
+  --color-ink: #16211F;
+  --color-ink-muted: #5A6764;
+  --color-accent: #5FB8A6;
 }
 
 @layer base {
+  :root {
+    /*
+     * Floating header geometry. Everything about the pill's footprint
+     * derives from these two numbers:
+     *
+     *   --header-h        the pill's own height
+     *   --header-gap      margin between the pill and the viewport edges
+     *   --header-total-h  what a section has to clear = pill + its top margin
+     *
+     * The header is sticky with a real top margin rather than fixed, so the
+     * page reserves --header-total-h in normal flow automatically. That
+     * reservation is structural: it cannot drift out of sync with the pill's
+     * actual height the way a hardcoded padding-top does. The scroll offsets
+     * below are the only places the number is restated, and they derive it.
+     */
+    --header-h: 4rem;
+    --header-gap: 1rem;
+    --header-total-h: calc(var(--header-h) + var(--header-gap));
+
+    /*
+     * Brand halo — three live knobs. Dial any of them from the console with
+     * no rebuild:
+     *
+     *   const set = (k, v) =>
+     *     document.documentElement.style.setProperty('--brand-halo-' + k, v);
+     *   set('opacity', '0.5');  set('blur', '24px');  set('size', '150vw');
+     *
+     * --brand-halo-opacity  overall strength of the ring. 0 = off.
+     * --brand-halo-blur     edge softening. Low values keep the annulus sharp
+     *                      and legible; past ~70px it stops reading as a ring
+     *                      and turns back into fog.
+     * --brand-halo-size     the circle's DIAMETER, and the knob with the
+     *                      narrowest useful range. Measured at 1440x900 with
+     *                      the band at 70-85% of the radius, this is how much
+     *                      of the band actually lands on screen:
+     *
+     *                        110vw  119px band, but only bleeds top/bottom
+     *                        120vw  115px band, bleeds all four edges  <- default
+     *                        130vw   65px band, thinning toward vignette
+     *                        140vw   14px band, reads as corner fog
+     *                        150vw    0px, the ring is entirely off-frame
+     *
+     *                      Past ~120vw the band's inner edge leaves the
+     *                      viewport, and an annulus with no visible inner
+     *                      edge is just a gradient at the margins.
+     *
+     * CONTRAST CEILING: 0.368. Measured against the rendered pixels at 34
+     * scroll positions across all four pages (793 samples, 1440x900), the
+     * lowest ratio the halo itself causes for ink-muted body copy is
+     * 4.54:1 at the 0.35 default — home page, "Share your GitHub or GitLab
+     * repository...", where #F4F6F5 tints to #AFC1C3. That line crosses
+     * DESIGN.md's 4.5:1 floor at opacity 0.368, so 0.35 ships with only a
+     * little headroom. Raising this past 0.368 breaks the spec; re-measure
+     * if the geometry, the palette or the body-copy colour changes.
+     * (Headings in ink hold to 0.814.)
+     */
+    --brand-halo-opacity: 0.35;
+    --brand-halo-blur: 40px;
+    --brand-halo-size: 120vw;
+  }
+
+  html {
+    /* Anchor + keyboard landings clear the pill's bottom edge by a full gap,
+       so a heading is never flush against it, let alone behind it. */
+    scroll-padding-top: calc(var(--header-total-h) + var(--header-gap));
+  }
+
+  /* Same offset for any explicitly targeted section. */
+  main [id] {
+    scroll-margin-top: calc(var(--header-total-h) + var(--header-gap));
+  }
+
   body {
-    background-color: #FAFAFA;
-    background-image:
-      radial-gradient(at 0% 0%, rgba(30, 130, 224, 0.08) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(28, 56, 234, 0.05) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(30, 130, 224, 0.08) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, rgba(28, 56, 234, 0.05) 0px, transparent 50%);
-    background-attachment: fixed;
-    color: var(--color-foreground);
+    /* Flat surface, no gradient or mesh. */
+    background-color: var(--color-surface);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
-/* Custom Utilities for Cluely look */
-.glass-panel {
-  background-color: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+/*
+ * Floating navbar pill. Solid fill, never translucent and never blurred —
+ * it passes over the brand halo, and anything see-through there made the
+ * links unreadable.
+ */
+.nav-pill {
+  background-color: var(--color-surface-raised);
+  border-radius: 9999px;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-ink) 5%, transparent),
+    0 8px 28px color-mix(in srgb, var(--color-ink) 9%, transparent);
 }
 
-.glass-card {
-  background-color: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+/* Flat panels — opaque fills over the surface, hairline borders, no blur. */
+.surface-panel {
+  background-color: var(--color-surface-raised);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink-muted) 20%, transparent);
 }
 
-.btn-gradient {
-  background: linear-gradient(135deg, #1E82E0, #1C38EA);
-  color: #FFFFFF;
-  box-shadow: 0px 4px 14px rgba(30, 130, 224, 0.3);
+.surface-card {
+  background-color: var(--color-surface-raised);
+  border: 1px solid color-mix(in srgb, var(--color-ink-muted) 20%, transparent);
+}
+
+.btn-primary {
+  background-color: var(--color-brand-deep);
+  color: var(--color-surface-raised);
   transition: all 0.2s ease-in-out;
 }
 
-.btn-gradient:hover {
+.btn-primary:hover {
   transform: scale(1.02);
-  box-shadow: 0px 6px 20px rgba(30, 130, 224, 0.4);
+  background-color: var(--color-brand-mass);
 }
 
-.text-gradient-primary {
-  background: linear-gradient(135deg, #1E82E0, #1C38EA);
-  -webkit-background-clip: text;
-  color: transparent;
+/*
+ * Brand halo — the ONE gradient the brand spec allows. A single fixed ring
+ * behind the whole document; the "hero" in the class and variable names is
+ * historical, kept so the console knobs stay stable.
+ *
+ * NOTE: DESIGN.md still describes this as "behind the hero content only,
+ * never repeated on other sections". That is now out of date — see the
+ * handover notes.
+ *
+ * Construction is split across two boxes on purpose. CSS applies `filter`
+ * BEFORE `mask`, so blurring and masking the same element would blur the
+ * conic fill and then re-cut it with a razor-sharp mask edge — the blur knob
+ * would do nothing to the ring's outline. Instead ::before carries the fill
+ * and the mask that cuts the annulus, and the parent blurs the already-cut
+ * result. That is what makes --brand-halo-blur actually soften the edge.
+ *
+ *   fill  conic-gradient running brand-deep -> brand-mass -> accent ->
+ *         brand-mass -> brand-deep. Deepest teal at one end of the arc, mint
+ *         at the other, so there is real tonal travel rather than two
+ *         neighbours averaging into flat grey-green. It closes back on
+ *         brand-deep deliberately: a conic wraps its last stop into its
+ *         first, so ending on brand-mass would cut a hard seam at 220deg.
+ *   cut   radial mask, opaque only between 70% and 85% of the radius: a band
+ *         15% of the radius wide, hollow inside. Most of that footprint is
+ *         full-alpha (73-82%) with tight 3% ramps either side — a thinner
+ *         solid core than that gets dissolved by the blur and the ring
+ *         degrades back into fog.
+ */
+.brand-halo {
+  /* Fixed, so the ring holds its place in the viewport as the page scrolls
+     and every section reads against it. One element for the whole document —
+     never one per section. No ancestor may carry transform/filter/perspective
+     or this silently degrades to absolute positioning. */
+  position: fixed;
+  left: 50%;
+  /* 42% of the viewport, which lands the hollow centre on the headline at the
+     top of the page and slightly high thereafter. */
+  top: 42%;
+  transform: translate(-50%, -50%);
+
+  /* Oversized on purpose: at >100vw the arc runs off all four edges and the
+     reader sees part of a circle rather than a closed loop. */
+  width: var(--brand-halo-size);
+  aspect-ratio: 1 / 1;
+
+  /* Behind every section's content. Body's surface colour propagates to the
+     canvas, which paints below negative z-index, so the ring sits between the
+     page background and all content. */
+  z-index: -1;
+  pointer-events: none;
+
+  opacity: var(--brand-halo-opacity);
+  filter: blur(var(--brand-halo-blur));
+}
+
+.brand-halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: conic-gradient(
+    from 220deg,
+    var(--color-brand-deep),
+    var(--color-brand-mass) 25%,
+    var(--color-accent) 50%,
+    var(--color-brand-mass) 75%,
+    var(--color-brand-deep)
+  );
+
+  --brand-halo-band: radial-gradient(
+    circle closest-side at 50% 50%,
+    transparent 0%,
+    transparent 70%,
+    #000 73%,
+    #000 82%,
+    transparent 85%
+  );
+  -webkit-mask-image: var(--brand-halo-band);
+  mask-image: var(--brand-halo-band);
+}
+
+/* Readers who have asked the OS for more contrast get clean paper. */
+@media (prefers-contrast: more) {
+  .brand-halo {
+    opacity: 0;
+  }
 }

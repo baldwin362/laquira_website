@@ -93,13 +93,9 @@ const capabilities = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen text-[#111] overflow-hidden pb-32 relative">
-      {/* Huge Ambient Lighting Blob to push light out from the center */}
-      <div className="absolute top-[-10%] left-[20%] w-[60%] h-[700px] rounded-full bg-[#1E82E0]/15 blur-[160px] pointer-events-none mix-blend-multiply" />
-
+    <div className="flex flex-col min-h-screen text-ink overflow-hidden pb-32 relative">
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 lg:px-12 flex flex-col items-center justify-center text-center max-w-5xl mx-auto z-10">
-
         <motion.div
           initial="hidden"
           animate="show"
@@ -148,7 +144,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-lg md:text-xl text-[#626275] max-w-2xl mb-10 font-sans leading-relaxed"
+          className="text-lg md:text-xl text-ink-muted max-w-2xl mb-10 font-sans leading-relaxed"
         >
           Laquira is a premium Web and Marketing Agency. We craft high-converting, fluid, and professional websites tailored for scale.
         </motion.p>
@@ -162,7 +158,7 @@ export default function Home() {
           <MagneticButton strength={0.2}>
             <Link
               href="/contact"
-              className="group btn-gradient flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold shadow-md transition-shadow hover:shadow-[0px_6px_20px_rgba(30,130,224,0.4)]"
+              className="group btn-primary flex items-center justify-center gap-2 rounded-[6px] px-8 py-4 text-base font-semibold shadow-md"
             >
               <span>Get a Custom quote</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -172,7 +168,7 @@ export default function Home() {
           <MagneticButton strength={0.2}>
             <Link
               href="/team"
-              className="group flex items-center justify-center gap-2 rounded-full glass-panel px-8 py-4 text-base font-semibold text-[#111] shadow-sm transition-all hover:bg-white/60"
+              className="group flex items-center justify-center gap-2 rounded-[6px] border border-ink-muted bg-transparent px-8 py-4 text-base font-semibold text-ink transition-colors hover:bg-surface-raised"
             >
               Meet our team
             </Link>
@@ -188,9 +184,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full glass-panel text-[#1E82E0] text-[13px] font-semibold tracking-wide uppercase"
+            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full surface-panel text-ink-muted text-[13px] font-semibold tracking-wide uppercase"
           >
-            <div className="w-2 h-2 rounded-full bg-[#1E82E0]" />
+            <div className="w-2 h-2 rounded-full bg-ink-muted" />
             How it works
           </motion.div>
 
@@ -208,7 +204,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-lg text-[#626275] max-w-2xl font-sans leading-relaxed"
+            className="text-lg text-ink-muted max-w-2xl font-sans leading-relaxed"
           >
             Whether you want a brand-new website built from scratch or a tired one brought
             back to life, the journey is transparent end to end.
@@ -227,9 +223,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full glass-panel text-[#1E82E0] text-[13px] font-semibold tracking-wide uppercase"
+            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full surface-panel text-ink-muted text-[13px] font-semibold tracking-wide uppercase"
           >
-            <div className="w-2 h-2 rounded-full bg-[#1E82E0]" />
+            <div className="w-2 h-2 rounded-full bg-ink-muted" />
             What we take care of
           </motion.div>
 
@@ -253,20 +249,17 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
-              className={`group relative overflow-hidden glass-card rounded-3xl p-7 md:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(30,130,224,0.14)] ${cap.span}`}
+              className={`group relative overflow-hidden surface-card rounded-3xl p-7 md:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${cap.span}`}
             >
-              {/* Soft glow that appears on hover */}
-              <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-[#1E82E0]/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div className="relative z-10 w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#1E82E0] to-[#1C38EA] text-white shadow-[0_6px_18px_rgba(30,130,224,0.35)]">
+              <div className="relative z-10 w-12 h-12 rounded-xl flex items-center justify-center bg-brand-mass text-surface-raised">
                 <cap.icon className="w-6 h-6" strokeWidth={1.7} />
               </div>
 
               <div className="relative z-10 mt-6">
-                <h3 className="text-xl md:text-2xl font-serif font-medium tracking-tight mb-2 text-[#111]">
+                <h3 className="text-xl md:text-2xl font-serif font-medium tracking-tight mb-2 text-ink">
                   {cap.title}
                 </h3>
-                <p className="text-[#626275] font-sans leading-relaxed text-[15px]">
+                <p className="text-ink-muted font-sans leading-relaxed text-[15px]">
                   {cap.description}
                 </p>
               </div>

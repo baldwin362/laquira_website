@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { MagneticButton } from "./magnetic-button";
+import { Logo } from "./logo";
 
 const links = [
     { href: "/", label: "Home" },
@@ -15,64 +14,53 @@ const links = [
 
 export function Navbar() {
     const pathname = usePathname();
-    const { scrollY } = useScroll();
-    const [scrolled, setScrolled] = useState(false);
-
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        if (latest > 20) {
-            setScrolled(true);
-        } else {
-            setScrolled(false);
-        }
-    });
 
     return (
-        <motion.header
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className={cn(
-                "fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl rounded-full flex items-center justify-between px-6 py-3 transition-all duration-300",
-                scrolled ? "bg-white/80 backdrop-blur-xl shadow-lg border border-white/30" : "bg-white/70 backdrop-blur-xl border border-white/50 shadow-sm"
-            )}
-        >
-            <div className="flex items-center gap-2">
-                <Link href="/" className="flex items-center gap-2">
-                    {/* Blue Cluely-like logo mark */}
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#1E82E0] to-[#1C38EA] flex items-center justify-center shadow-md">
-                        <div className="w-3 h-3 rounded-sm bg-white" />
-                    </div>
-                    <span className="text-xl font-semibold tracking-tight text-[#111]">
-                        Laquira
-                    </span>
-                </Link>
-            </div>
-
-            <nav className="hidden md:flex items-center gap-8">
-                {links.map((link) => (
-                    <Link
-                        key={link.href}
-                        href={link.href}
-                        className={cn(
-                            "text-[15px] font-medium transition-colors hover:text-[#1E82E0]",
-                            pathname === link.href ? "text-[#111]" : "text-[#626275]"
-                        )}
-                    >
-                        {link.label}
+        // Floating pill header.
+        //
+        // sticky + a real top margin, deliberately NOT fixed: a sticky element
+        // stays in normal flow, so the page reserves margin-top + height
+        // (= --header-total-h) on its own. That is the fix for the old overlay
+        // bug — there is no separate padding that can fall out of step with
+        // the pill's real height. `top` matches the margin so it pins exactly
+        // where it already sits and never jumps on the first scroll.
+        <header className="sticky top-[var(--header-gap)] z-50 mt-[var(--header-gap)] w-full px-[var(--header-gap)]">
+            <div className="nav-pill mx-auto w-full max-w-6xl h-[var(--header-h)] flex items-center justify-between px-6">
+                <div className="flex items-center gap-2">
+                    <Link href="/" className="flex items-center gap-2">
+                        <Logo variant="two-tone" size={32} />
+                        <span className="text-xl font-semibold tracking-tight text-ink">
+                            Laquira
+                        </span>
                     </Link>
-                ))}
-            </nav>
+                </div>
 
-            <div className="flex items-center gap-4">
-                <MagneticButton strength={0.3}>
-                    <Link
-                        href="/contact"
-                        className="btn-gradient px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:shadow-[0px_6px_20px_rgba(30,130,224,0.4)]"
-                    >
-                        Get a Custom quote
-                    </Link>
-                </MagneticButton>
+                <nav className="hidden md:flex items-center gap-8">
+                    {links.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            className={cn(
+                                "text-[15px] font-medium transition-colors hover:text-ink",
+                                pathname === link.href ? "text-ink" : "text-ink-muted"
+                            )}
+                        >
+                            {link.label}
+                        </Link>
+                    ))}
+                </nav>
+
+                <div className="flex items-center gap-4">
+                    <MagneticButton strength={0.3}>
+                        <Link
+                            href="/contact"
+                            className="btn-primary px-5 py-2.5 rounded-[6px] text-sm font-semibold"
+                        >
+                            Get a Custom quote
+                        </Link>
+                    </MagneticButton>
+                </div>
             </div>
-        </motion.header>
+        </header>
     );
 }

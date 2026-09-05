@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <path id="drop" d="M 100,10 L 151.96,100 A 60,60 0 1 1 48.04,100 Z"/>
+    <clipPath id="mass"><polygon points="252.2,-153.6 -47.8,366 298.6,566 598.6,46.4"/></clipPath>
+    <clipPath id="cut"><polygon points="247.8,-156.2 -52.2,363.8 -398.6,163.8 -98.6,-356.2"/></clipPath>
+  </defs>
+  <use href="#drop" fill="#33636B" clip-path="url(#mass)"/>
+  <use href="#drop" fill="#0B3D45" clip-path="url(#cut)"/>
+</svg>

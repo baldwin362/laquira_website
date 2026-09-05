@@ -57,7 +57,7 @@ export function CompareSlider({ beforeImage, afterImage }: CompareSliderProps) {
     return (
         <div
             ref={containerRef}
-            className="relative w-full aspect-[4/3] md:aspect-[16/9] overflow-hidden cursor-ew-resize select-none bg-black/5"
+            className="relative w-full aspect-[4/3] md:aspect-[16/9] overflow-hidden cursor-ew-resize select-none bg-surface"
             onMouseDown={(e) => {
                 setIsDragging(true);
                 handleMove(e.clientX);
@@ -76,9 +76,7 @@ export function CompareSlider({ beforeImage, afterImage }: CompareSliderProps) {
                     fill
                     className="object-cover object-top filter grayscale-[50%] contrast-75 brightness-75 scale-[1.02]"
                 />
-                {/* Overlay a subtle red tint for 'bad' effect to contrast with the good one */}
-                <div className="absolute inset-0 bg-red-900/10 mix-blend-overlay pointer-events-none"></div>
-                <div className="absolute top-4 left-6 glass-panel px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 z-10 backdrop-blur-md pointer-events-none shadow-sm">
+                <div className="absolute top-4 left-6 surface-panel px-3 py-1.5 rounded-full text-xs font-semibold text-ink-muted z-10 pointer-events-none">
                     Outdated Design
                 </div>
             </div>
@@ -95,19 +93,19 @@ export function CompareSlider({ beforeImage, afterImage }: CompareSliderProps) {
                     unoptimized={afterImage.endsWith('.webp')}
                     className="object-cover object-top scale-[1.02] transition-transform duration-700 hover:scale-100"
                 />
-                <div className="absolute top-4 right-6 glass-panel px-3 py-1.5 rounded-full text-xs font-semibold text-[#1E82E0] z-10 backdrop-blur-md border-[#1E82E0]/30 border pointer-events-none shadow-sm bg-white/10">
+                <div className="absolute top-4 right-6 surface-panel px-3 py-1.5 rounded-full text-xs font-semibold text-ink z-10 pointer-events-none">
                     Laquira Modernization
                 </div>
             </div>
 
             {/* Slider Handle */}
             <div
-                className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize shadow-[0_0_15px_rgba(0,0,0,0.5)] z-20"
+                className="absolute top-0 bottom-0 w-1 bg-surface-raised cursor-ew-resize z-20"
                 style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
             >
                 {/* Handle Grip */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-[0_4px_20px_rgba(30,130,224,0.4)] flex items-center justify-center border-2 border-[#1E82E0] transition-transform hover:scale-110 active:scale-95 duration-200">
-                    <MoveHorizontal className="w-5 h-5 text-[#1E82E0]" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-surface-raised rounded-full flex items-center justify-center border-2 border-brand-deep transition-transform hover:scale-110 active:scale-95 duration-200">
+                    <MoveHorizontal className="w-5 h-5 text-brand-deep" />
                 </div>
             </div>
         </div>

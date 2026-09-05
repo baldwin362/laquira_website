@@ -87,15 +87,15 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
         style={{ top: rail.top, height: rail.height }}
       >
         {/* Faint static rail */}
-        <div className="absolute inset-0 rounded-full bg-[#1E82E0]/12" />
+        <div className="absolute inset-0 rounded-full bg-ink-muted/20" />
 
         {/* The line that draws itself as you scroll */}
         <motion.div
           style={{ scaleY: progress }}
-          className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-[#1E82E0] via-[#3D8FE6] to-[#1C38EA]"
+          className="absolute inset-0 origin-top rounded-full bg-brand-mass"
         />
 
-        {/* Glowing comet head at the tip of the line */}
+        {/* Comet head at the tip of the line */}
         <motion.div
           style={{ top: headTop, opacity: headOpacity }}
           className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -103,9 +103,9 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
           <motion.span
             animate={{ scale: [1, 1.8, 1], opacity: [0.6, 0.15, 0.6] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#1E82E0]/50 blur-md"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-brand-mass/25"
           />
-          <span className="relative block w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_14px_5px_rgba(30,130,224,0.75)]" />
+          <span className="relative block w-2.5 h-2.5 rounded-full bg-brand-deep" />
         </motion.div>
       </div>
 
@@ -151,14 +151,10 @@ function TimelineNode({
   );
   const active = useSpring(raw, { stiffness: 200, damping: 18 });
 
-  // The icon tile fills with gradient, lifts, and brightens on activation.
+  // The icon tile fills flat with brand-mass and lifts on activation.
   const fillOpacity = active;
-  const iconColor = useTransform(active, [0, 1], ["#1E82E0", "#FFFFFF"]);
   const tileScale = useTransform(active, [0, 1], [1, 1.07]);
   const tileLift = useTransform(active, [0, 1], [0, -2]);
-  const haloOpacity = useTransform(active, [0, 1], [0, 0.55]);
-  const haloScale = useTransform(active, [0, 1], [0.7, 1.25]);
-  const labelColor = useTransform(active, [0, 1], ["#7E94B4", "#1E82E0"]);
 
   const Icon = step.icon;
 
@@ -175,24 +171,21 @@ function TimelineNode({
         style={{ scale: tileScale, y: tileLift }}
         className="relative shrink-0"
       >
-        {/* Glow halo that blooms when the comet arrives */}
-        <motion.span
-          style={{ opacity: haloOpacity, scale: haloScale }}
-          className="absolute inset-0 rounded-2xl bg-[#1E82E0] blur-lg"
-        />
-
         <div
           ref={registerIcon}
-          className="relative w-14 h-14 md:w-16 md:h-16 rounded-2xl overflow-hidden glass-card shadow-[0_8px_24px_rgba(30,130,224,0.18)]"
+          className="relative w-14 h-14 md:w-16 md:h-16 rounded-2xl overflow-hidden surface-card"
         >
-          {/* Gradient fill layer that fades in on activation */}
+          {/* Resting icon, then a flat fill + white icon that cross-fade in. */}
+          <span className="absolute inset-0 flex items-center justify-center text-brand-mass">
+            <Icon className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.6} />
+          </span>
           <motion.span
             style={{ opacity: fillOpacity }}
-            className="absolute inset-0 bg-gradient-to-br from-[#1E82E0] to-[#1C38EA]"
+            className="absolute inset-0 bg-brand-mass"
           />
           <motion.span
-            style={{ color: iconColor }}
-            className="absolute inset-0 flex items-center justify-center"
+            style={{ opacity: active }}
+            className="absolute inset-0 flex items-center justify-center text-surface-raised"
           >
             <Icon className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.6} />
           </motion.span>
@@ -202,22 +195,19 @@ function TimelineNode({
       {/* Content */}
       <div className="pt-1.5 md:pt-2.5">
         <div className="flex items-center gap-3 mb-1.5">
-          <motion.span
-            style={{ color: labelColor }}
-            className="text-xs font-semibold tracking-widest uppercase"
-          >
+          <span className="text-xs font-semibold tracking-widest uppercase text-ink-muted">
             Step {String(index + 1).padStart(2, "0")}
-          </motion.span>
+          </span>
           {step.tag && (
-            <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#1E82E0]/10 text-[#1E82E0]">
+            <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-brand-mass/10 text-brand-mass">
               {step.tag}
             </span>
           )}
         </div>
-        <h3 className="text-xl md:text-2xl font-serif font-medium tracking-tight mb-2 text-[#111]">
+        <h3 className="text-xl md:text-2xl font-serif font-medium tracking-tight mb-2 text-ink">
           {step.title}
         </h3>
-        <p className="text-[#626275] font-sans leading-relaxed max-w-xl">
+        <p className="text-ink-muted font-sans leading-relaxed max-w-xl">
           {step.description}
         </p>
       </div>

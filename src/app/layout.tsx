@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { EB_Garamond, Geist } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import Orb from "@/components/Orb";
 import "./globals.css";
 
 const geist = Geist({
@@ -32,18 +31,11 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${geist.variable} ${ebGaramond.variable} font-sans antialiased flex flex-col min-h-screen relative`}
       >
-        <div className="fixed top-[-200px] left-1/2 -translate-x-1/2 z-[-10] w-full max-w-[100vw] flex justify-center opacity-80 pointer-events-none mix-blend-multiply">
-          <div style={{ width: '1080px', height: '1080px', position: 'relative' }}>
-            <Orb
-              hue={210}
-              hoverIntensity={1.4}
-              rotateOnHover
-              forceHoverState={false}
-            />
-          </div>
-        </div>
+        {/* One fixed brand halo behind the entire document — never one per
+            section. Live knobs: --brand-halo-opacity / -blur / -size. */}
+        <div className="brand-halo" aria-hidden="true" />
         <Navbar />
-        <main className="pt-[72px] flex-grow">
+        <main className="flex-grow">
           {children}
         </main>
         <Footer />
